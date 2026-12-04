@@ -117,6 +117,12 @@
   .shot.mello img { width: 100%; height: 100%; object-fit: cover; }
   .shot.devdctr { background: #111; }
   .shot.devdctr img { width: 100%; height: 100%; object-fit: cover; }
+  /* Shots start black and white. Desktop: colour on hover. Touch: colour fades in as they scroll into view (script below sets --colour). */
+  .shot img { filter: grayscale(calc(1 - var(--colour, 0))); }
+  @media (hover: hover) and (pointer: fine) {
+    .shot img { transition: filter .5s ease; }
+    .project:hover .shot img { --colour: 1; }
+  }
   .project .meta { display: flex; justify-content: space-between; padding: 14px var(--pad); border-bottom: 1px solid var(--line); }
   .project .copy { padding: var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 10px var(--pad); flex: 1; align-items: start; }
   .project .copy .side { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
@@ -396,6 +402,29 @@
     clearTimeout(t);
     t = setTimeout(() => { firstPass = false; build(); }, 120);
   }).observe(frame);
+})();
+</script>
+<script>
+// Touch screens: fade the project shots from black and white to colour as they scroll up into view.
+(function () {
+  var touch = matchMedia('(hover: none), (pointer: coarse)');
+  var shots = [].slice.call(document.querySelectorAll('.shot img'));
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (!touch.matches) { shots.forEach(function (img) { img.style.removeProperty('--colour'); }); return; }
+    var vh = window.innerHeight;
+    shots.forEach(function (img) {
+      var top = img.getBoundingClientRect().top;
+      // 0 when the top edge reaches the bottom of the screen, 1 once it is 40% of the way up
+      var p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.4 + img.offsetHeight * 0.5)));
+      img.style.setProperty('--colour', p.toFixed(3));
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 </body>
