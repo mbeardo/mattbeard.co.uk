@@ -1,1 +1,6 @@
 .DS_Store
+
+# Local-only: design option and marketing shot sources
+option-dark.html
+marketing/
+images/devdctr.webp
