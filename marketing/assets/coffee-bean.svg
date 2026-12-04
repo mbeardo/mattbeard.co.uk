@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Steam Wisp -->
+  <path d="M 45,12 Q 40,6 45,0" fill="none" stroke="#D1CCC0" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 58,14 Q 53,8 58,2" fill="none" stroke="#D1CCC0" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Bean Body -->
+  <path d="M 32,20 C 18,30 15,62 28,80 C 42,98 72,92 82,76 C 92,60 85,32 72,22 C 58,10 46,10 32,20 Z" 
+        fill="#6D4C41" stroke="#2D3142" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Classic Coffee Seam -->
+  <path d="M 52,18 Q 38,48 54,84" fill="none" stroke="#3E2723" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Glossy Highlight -->
+  <path d="M 30,24 C 22,32 20,48 24,56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Wide-Awake Eyes -->
+  <circle cx="42" cy="42" r="5" fill="#FFFFFF" stroke="#2D3142" stroke-width="2"/>
+  <circle cx="43" cy="42" r="2.5" fill="#2D3142"/>
+  <circle cx="68" cy="40" r="5" fill="#FFFFFF" stroke="#2D3142" stroke-width="2"/>
+  <circle cx="69" cy="40" r="2.5" fill="#2D3142"/>
+
+  <!-- Determined / Energized Mouth -->
+  <path d="M 50,54 Q 58,58 64,52" fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/>
+</svg>

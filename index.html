@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Beard — Developer and Director at Apexl Studios</title>
+<meta name="description" content="Matt Beard builds websites, apps and experiential tech. Director at Apexl Studios, maker of mello and devdctr.">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('lines-wait');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F2EE;
+    --ink: #111111;
+    --muted: #6B6A66;
+    --line: #111111;
+    --faint: #D6D4CE;
+    --sans: "Inter Tight", -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --pad: clamp(20px, 3vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  .mono { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .lc { text-transform: none; }
+  .muted { color: var(--muted); }
+
+  .frame { position: relative; border-inline: 1px solid var(--line); max-width: 1440px; margin: 0 auto; min-height: 100vh; }
+
+  /* Drawn lines. The script below swaps each border for one of these and draws it in. */
+  .lines-wait .frame, .lines-wait .frame *:not(.btn):not(.top):not(.top *) { border-color: transparent !important; }
+  .lines { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  .ln { position: absolute; clip-path: inset(0 100% 0 0); transition: clip-path var(--dur, .6s) cubic-bezier(.65, 0, .35, 1) var(--delay, 0s); }
+  .ln.v { clip-path: inset(0 0 100% 0); }
+  .ln.on { clip-path: inset(0); }
+  .ln.now { transition: none; }
+
+  /* The sticky top bar draws its own lines, so they stay with it as it sticks. */
+  .top.row { border-bottom-color: transparent; }
+  .top > * { position: relative; border-right-color: transparent !important; }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform-origin: left; animation: drawX .9s cubic-bezier(.65, 0, .35, 1) .05s both; }
+  .top > *:not(:last-child)::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 1px; background: var(--line); transform-origin: top; animation: drawY .35s cubic-bezier(.65, 0, .35, 1) both; }
+  .top > :nth-child(1)::after { animation-delay: .25s; }
+  .top > :nth-child(2)::after { animation-delay: .45s; }
+  .top > :nth-child(3)::after { animation-delay: .65s; }
+  @keyframes drawX { from { transform: scaleX(0); } }
+  @keyframes drawY { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) { .top::after, .top > *::after { animation: none; } }
+  .row { border-bottom: 1px solid var(--line); }
+
+  /* Top bar */
+  .top { display: grid; grid-template-columns: repeat(4, 1fr); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .top > * { padding: 14px var(--pad); border-right: 1px solid var(--line); }
+  .top > *:last-child { border-right: 0; text-align: right; }
+  .top a:hover { background: var(--ink); color: var(--bg); }
+  .top .status::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--ink); margin-right: 10px; vertical-align: 1px; animation: blink 1.4s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Hero */
+  .hero-top { position: relative; }
+  .hero-top aside { position: absolute; right: 0; bottom: 0; padding: var(--pad); text-align: right; display: flex; flex-direction: column; gap: 6px; }
+  .name { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .name .face { justify-self: center; }
+  .name h1 { font: inherit; letter-spacing: inherit; }
+  .face { display: block; flex: none; width: 1.5em; height: 1.5em; border: 1px solid var(--line); overflow: hidden; position: relative; }
+  .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+  .name { padding: calc(var(--pad) * 2.2) var(--pad) var(--pad); font-size: clamp(64px, 14.2vw, 210px); font-weight: 600; line-height: .82; letter-spacing: -.06em; text-transform: uppercase; }
+  .intro { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .intro > div { padding: var(--pad); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .intro > div:last-child { border-right: 0; }
+  .intro .lead { grid-column: span 2; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -.015em; }
+  .intro p { font-size: 15px; }
+
+  /* Section heading row */
+  .sec { display: grid; grid-template-columns: 1fr 3fr; }
+  .sec > .label { padding: var(--pad); border-right: 1px solid var(--line); }
+  .sec > .label h2 { font-size: 15px; font-weight: 600; margin-top: 6px; }
+  .sec > .body { min-width: 0; }
+
+  /* Now list */
+  .list a, .list > div { display: grid; grid-template-columns: 60px 1fr 2fr 140px; gap: 24px; padding: 22px var(--pad); border-bottom: 1px solid var(--faint); align-items: baseline; transition: background .15s, color .15s; }
+  .list > *:last-child { border-bottom: 0; }
+  .list a:hover { background: var(--ink); color: var(--bg); }
+  .list a:hover .muted { color: #A9A8A3; }
+  .list h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .list p { font-size: 15px; }
+  .list .end { text-align: right; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; }
+  .project { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .project:last-child { border-right: 0; }
+  .shot { aspect-ratio: 2 / 1; border-bottom: 1px solid var(--line); overflow: hidden; position: relative; }
+  .shot.mello { background: #E9EAF2; }
+  .shot.mello img { width: 100%; height: 100%; object-fit: cover; }
+  .shot.devdctr { background: #111; }
+  .shot.devdctr img { width: 100%; height: 100%; object-fit: cover; }
+  .project .meta { display: flex; justify-content: space-between; padding: 14px var(--pad); border-bottom: 1px solid var(--line); }
+  .project .copy { padding: var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 10px var(--pad); flex: 1; align-items: start; }
+  .project .copy .side { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .project .copy .side p { font-size: 15px; }
+  .project h3 { font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.05em; line-height: .9; }
+  .project .tagline { margin-top: 10px; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+
+  .btn { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; border: 1px solid var(--ink); padding: 14px 18px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; transition: background .15s, color .15s; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn.solid:hover { background: var(--bg); color: var(--ink); }
+
+  /* Experience */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  th, td { text-align: left; padding: 18px var(--pad); border-bottom: 1px solid var(--faint); vertical-align: baseline; }
+  th { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line); }
+  td { font-size: 15px; vertical-align: middle; padding-block: 14px; }
+  td.mono { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+  td.end, th:last-child { text-align: right; }
+  td strong { font-weight: 500; font-size: 16px; display: block; }
+  td .co { display: flex; align-items: center; gap: 16px; }
+  td .co img { width: 40px; height: 40px; flex: none; }
+  td .co span { font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+
+  /* CTA */
+  .cta { background: var(--ink); color: var(--bg); display: grid; grid-template-columns: 1fr 3fr; }
+  .cta .label { padding: var(--pad); border-right: 1px solid #333; }
+  .cta .body { padding: calc(var(--pad) * 1.6) var(--pad); }
+  .cta h2 { font-size: clamp(40px, 6.4vw, 96px); font-weight: 600; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; max-width: 12ch; }
+  .cta .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); margin-top: calc(var(--pad) * 1.4); padding-top: var(--pad); border-top: 1px solid #333; align-items: end; }
+  .cta p { color: #B9B7B1; max-width: 42ch; }
+  .cta p strong { color: var(--bg); font-weight: 500; }
+  .cta .actions { display: flex; flex-direction: column; gap: 10px; }
+  .cta .btn { border-color: var(--bg); }
+  .cta .btn.solid { background: var(--bg); color: var(--ink); }
+  .cta .btn.solid:hover { background: var(--ink); color: var(--bg); }
+  .cta .btn:not(.solid):hover { background: var(--bg); color: var(--ink); }
+
+  footer { display: grid; grid-template-columns: repeat(4, 1fr); }
+  footer > * { padding: 14px var(--pad); border-right: 1px solid var(--line); }
+  footer > *:last-child { border-right: 0; text-align: right; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .hero-top aside { display: none; }
+    .name { grid-template-columns: auto 1fr; }
+    .top { grid-template-columns: 1fr 1fr; }
+    .top > :nth-child(2), .top > :nth-child(3) { display: none; }
+    .top > :first-child { border-right: 1px solid var(--line); }
+    .intro { grid-template-columns: 1fr 1fr; }
+    .intro .lead { grid-column: span 2; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sec, .cta { grid-template-columns: 1fr; }
+    .sec > .label, .cta .label { border-right: 0; border-bottom: 1px solid var(--line); }
+    .cta .label { border-color: #333; }
+    .list a, .list > div { grid-template-columns: 40px 1fr; gap: 6px 16px; }
+    .list p, .list .end { grid-column: 2; text-align: left; }
+    .projects { grid-template-columns: 1fr; }
+    .project { border-right: 0; border-bottom: 1px solid var(--line); }
+    .project:last-child { border-bottom: 0; }
+    .cta .split { grid-template-columns: 1fr; }
+    .project .copy { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    footer > :nth-child(2) { border-right: 0; }
+    footer > :nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    td:nth-child(2), th:nth-child(2), td:nth-child(3), th:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <nav class="top row mono">
+    <a href="#">Matt Beard</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="status">Taking on projects</a>
+  </nav>
+
+  <header>
+    <div class="hero-top row">
+      <div class="name"><h1>Matt<br>Beard</h1><span class="face"><img src="images/matt.jpg" alt="Matt Beard" width="400" height="400"></span></div>
+
+    </div>
+    <div class="intro row">
+      <div class="lead">I’m a developer who’s spent over a decade building websites, apps and experiential tech, from agency launches to things you can walk up to and touch. These days I help run Apexl Studios, and in between I build side projects for the fun of it.</div>
+      <div><span class="mono muted">Role</span><p>Developer<br>Director, Apexl Studios</p></div>
+      <div><span class="mono muted">Based</span><p>Gloucestershire, UK</p><span class="mono muted" style="margin-top:12px">Contact</span><p><a href="#contact">Work with me ↓</a></p></div>
+    </div>
+  </header>
+
+  <section class="sec row" id="now">
+    <div class="label"><span class="mono muted">01</span><h2>Now</h2><p class="mono muted" style="margin-top:24px">Updated Dec 2026</p></div>
+    <div class="body list">
+      <a href="#mello">
+        <span class="mono muted">A</span>
+        <h3>mello</h3>
+        <p class="muted">Growing a cosy, retro-flavoured social network for friends.</p>
+        <span class="mono end">Live →</span>
+      </a>
+      <a href="#devdctr">
+        <span class="mono muted">B</span>
+        <h3>devdctr</h3>
+        <p class="muted">Building a Mac menu bar toolkit that keeps your dev setup healthy.</p>
+        <span class="mono end">Beta →</span>
+      </a>
+      <a href="https://apexlstudios.com">
+        <span class="mono muted">C</span>
+        <h3>Apexl Studios</h3>
+        <p class="muted">Helping run the studio: custom software, modernisation and experiential builds.</p>
+        <span class="mono end">Director →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec row" id="projects">
+    <div class="label"><span class="mono muted">02</span><h2>Side projects</h2></div>
+    <div class="body projects">
+      <article class="project" id="mello">
+        <div class="shot mello"><img src="images/mello.jpg" alt="mello on two phones over its pink and blue graph-paper backdrop, with bean characters" width="1600" height="800"></div>
+        <div class="meta mono"><span>01 / <span class="lc">mello</span></span><span class="muted">Next.js · Postgres · PWA</span></div>
+        <div class="copy">
+          <div><h3>mello.</h3><p class="tagline">The little social network that feels like home.</p></div>
+          <div class="side"><p class="muted">The early internet, but kinder. Profiles you make your own with full-page skins, and everything is limited to friends you've accepted.</p><a href="https://mello.social" class="btn solid">Visit <span class="lc">mello</span> <span>↗</span></a></div>
+        </div>
+      </article>
+      <article class="project" id="devdctr">
+        <div class="shot devdctr"><img src="images/devdctr.jpg" alt="devdctr: the Servers popover dropping from the Mac menu bar, over its Git window" width="1600" height="800"></div>
+        <div class="meta mono"><span>02 / <span class="lc">devdctr</span></span><span class="muted">macOS · Swift · Beta</span></div>
+        <div class="copy">
+          <div><h3>devdctr</h3><p class="tagline">Less housekeeping. More code.</p></div>
+          <div class="side"><p class="muted">A menu bar toolkit for Mac developers. It finds your projects on its own and keeps an eye on everything your setup quietly gets wrong.</p><a href="https://devdctr.com" class="btn">Join the beta <span>↗</span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec row" id="experience">
+    <div class="label"><span class="mono muted">03</span><h2>Experience</h2><p class="mono muted" style="margin-top:24px">Since 2013</p></div>
+    <div class="body">
+      <table>
+        <thead><tr><th>Company</th><th>Where</th><th>When</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr><td><div class="co"><img src="images/logos/apexl.png" alt="Apexl Studios logo" width="40" height="40" loading="lazy"><div><strong>Apexl Studios</strong><span class="muted">Director</span></div></div></td><td class="muted">Gloucestershire</td><td class="mono">Apr 2022 — Now</td><td class="mono end">4 yrs 9 mos</td></tr>
+          <tr><td><div class="co"><img src="images/logos/apexl.png" alt="Apexl Studios logo" width="40" height="40" loading="lazy"><div><strong>Apexl Studios</strong><span class="muted">Contract Developer</span></div></div></td><td class="muted">Gloucestershire</td><td class="mono">May 2020 — Apr 2022</td><td class="mono end">2 yrs</td></tr>
+          <tr><td><div class="co"><img src="images/logos/mattbeard.jpg" alt="Self-employed logo" width="40" height="40" loading="lazy"><div><strong>Self-employed</strong><span class="muted">Owner</span></div></div></td><td class="muted">Gloucestershire</td><td class="mono">Apr 2017 — Apr 2022</td><td class="mono end">5 yrs 1 mo</td></tr>
+          <tr><td><div class="co"><img src="images/logos/havas-helia.png" alt="Havas Helia logo" width="40" height="40" loading="lazy"><div><strong>Havas Helia</strong><span class="muted">Contract Developer</span></div></div></td><td class="muted">Cirencester</td><td class="mono">Jul 2019 — Dec 2019</td><td class="mono end">6 mos</td></tr>
+          <tr><td><div class="co"><img src="images/logos/havas-helia.png" alt="Havas Helia logo" width="40" height="40" loading="lazy"><div><strong>Havas Helia</strong><span class="muted">Contract Developer</span></div></div></td><td class="muted">Cirencester</td><td class="mono">Jun 2018 — Nov 2018</td><td class="mono end">6 mos</td></tr>
+          <tr><td><div class="co"><img src="images/logos/journey.png" alt="Journey logo" width="40" height="40" loading="lazy"><div><strong>Journey</strong><span class="muted">Developer</span></div></div></td><td class="muted">Cheltenham</td><td class="mono">May 2017 — Oct 2017</td><td class="mono end">6 mos</td></tr>
+          <tr><td><div class="co"><img src="images/logos/havas-helia.png" alt="Havas Helia logo" width="40" height="40" loading="lazy"><div><strong>Havas Helia</strong><span class="muted">Developer</span></div></div></td><td class="muted">Cirencester</td><td class="mono">Sep 2015 — Apr 2017</td><td class="mono end">1 yr 8 mos</td></tr>
+          <tr><td><div class="co"><img src="images/logos/nerv.png" alt="Nerv logo" width="40" height="40" loading="lazy"><div><strong>Nerv</strong><span class="muted">Web Developer</span></div></div></td><td class="muted">Cheltenham</td><td class="mono">Aug 2013 — Sep 2015</td><td class="mono end">2 yrs 2 mos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta row" id="contact">
+    <div class="label"><span class="mono" style="color:#8A8984">04</span><h2 style="font-size:15px;font-weight:600;margin-top:6px">Work with me</h2></div>
+    <div class="body">
+      <h2>Got a dev or experiential project?</h2>
+      <div class="split">
+        <p>My client work runs through <strong>Apexl Studios</strong>, where I'm a Director. Websites, apps, old systems that need sorting, or something for an event that people can touch.</p>
+        <div class="actions">
+          <a href="https://apexlstudios.com" class="btn solid">Talk to Apexl Studios <span>↗</span></a>
+          <a href="mailto:studio@apexlstudios.com" class="btn">studio@apexlstudios.com <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>© <script>document.write(new Date().getFullYear())</script> Matt Beard</span>
+    <a href="https://www.linkedin.com/in/mattbeardo/">LinkedIn ↗</a>
+    <a href="https://github.com/mbeardo">GitHub ↗</a>
+    <a href="#">Top ↑</a>
+  </footer>
+
+</div>
+
+<script>
+/* Draw the dividing lines in. Each visible border inside .frame (apart from buttons and the
+   sticky top bar) is hidden and replaced by a line in an overlay, which sweeps left to right
+   or drops top to bottom when it scrolls into view. Lines on the same row chain into one sweep
+   because each starts when an imaginary pen moving across the page would reach it. */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('lines-wait')) return;
+
+  const frame = document.querySelector('.frame');
+  const SPEED_X = 2.2;   // px per ms across
+  const SPEED_Y = 1.4;   // px per ms down
+  const sides = ['top', 'right', 'bottom', 'left'];
+  const drawn = new Set();      // "hostIndex:side" keys already drawn, kept across rebuilds
+  let layer, io, touched = [], firstPass = true;
+
+  function teardown() {
+    if (io) io.disconnect();
+    if (layer) layer.remove();
+    touched.forEach(([el, side]) => el.style.removeProperty(`border-${side}-color`));
+    touched = [];
+  }
+
+  function build() {
+    teardown();
+    root.classList.remove('lines-wait');   // read the real borders (no paint happens before we hide them again)
+
+    const hosts = [frame, ...frame.querySelectorAll('*')].filter(el =>
+      !el.closest('.btn') && !el.closest('.top') && !/^(SCRIPT|BR|IMG)$/.test(el.tagName));
+    const fr = frame.getBoundingClientRect();
+    const ox = fr.left + frame.clientLeft, oy = fr.top + frame.clientTop;
+    const found = [];
+
+    hosts.forEach((el, i) => {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      for (const side of sides) {
+        const w = parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0;
+        const colour = cs.getPropertyValue(`border-${side}-color`);
+        if (!w || cs.getPropertyValue(`border-${side}-style`) === 'none' || colour === 'rgba(0, 0, 0, 0)') continue;
+        const h = side === 'top' || side === 'bottom';
+        found.push({ el, side, key: i + ':' + side, colour, vertical: !h,
+          x: (side === 'right' ? r.right - w : r.left) - ox,
+          y: (side === 'bottom' ? r.bottom - w : r.top) - oy,
+          w: h ? r.width : w, h: h ? w : r.height });
+      }
+    });
+
+    layer = document.createElement('div');
+    layer.className = 'lines';
+    layer.setAttribute('aria-hidden', 'true');
+
+    for (const f of found) {
+      f.el.style.setProperty(`border-${f.side}-color`, 'transparent');
+      touched.push([f.el, f.side]);
+      const ln = document.createElement('span');
+      ln.className = 'ln' + (f.vertical ? ' v' : '');
+      Object.assign(ln.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px', background: f.colour });
+      const dur = f.vertical ? Math.min(Math.max(f.h / SPEED_Y, 250), f.h > innerHeight ? 1800 : 1200)
+                             : Math.min(Math.max(f.w / SPEED_X, 120), 1100);
+      ln.style.setProperty('--dur', dur + 'ms');
+      ln.dataset.key = f.key;
+      ln.dataset.x = f.x;
+      ln.dataset.y = f.y;
+      if (drawn.has(f.key)) ln.classList.add('on', 'now');
+      layer.appendChild(ln);
+    }
+    frame.appendChild(layer);
+
+    io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const ln = e.target;
+        let delay = ln.dataset.x / SPEED_X;
+        if (firstPass) delay += 120 + ln.dataset.y * 0.25;   // on load, let lower lines follow on
+        ln.style.setProperty('--delay', Math.round(delay) + 'ms');
+        ln.classList.add('on');
+        drawn.add(ln.dataset.key);
+        io.unobserve(ln);
+      }
+    }, { rootMargin: '0px' });
+    layer.querySelectorAll('.ln:not(.on)').forEach(ln => io.observe(ln));
+    setTimeout(() => { firstPass = false; }, 400);
+  }
+
+  // Wait for the web fonts so line positions match the final layout, but not forever.
+  let started = false;
+  const start = () => { if (!started) { started = true; requestAnimationFrame(build); } };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+  setTimeout(start, 1500);
+
+  // Re-measure when the layout changes size; lines already drawn come back without animating.
+  let t;
+  new ResizeObserver(() => {
+    if (!started) return;
+    clearTimeout(t);
+    t = setTimeout(() => { firstPass = false; build(); }, 120);
+  }).observe(frame);
+})();
+</script>
+</body>
+</html>

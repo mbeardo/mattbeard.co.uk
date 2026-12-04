@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- MELLO marketing shot. Rendered to ../images/mello.jpg by marketing/render.sh at 800x400 @2x. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 800px; height: 400px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Fredoka", system-ui, sans-serif;
+    background: linear-gradient(135deg, #5aa9e6 0%, #9d8bd0 48%, #ef5aa0 100%);
+  }
+  /* Graph-paper grid, like the app */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 25px 25px;
+  }
+  body::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(60% 55% at 64% 55%, rgba(255,255,255,.28), transparent 70%);
+  }
+
+  .copy { position: absolute; left: 48px; top: 54px; z-index: 3; color: #fff; }
+  .wordmark { font-family: "Pixelify Sans", "Fredoka", sans-serif; font-weight: 600; font-size: 62px; line-height: .9; letter-spacing: .01em; text-shadow: 0 5px 0 rgba(40,30,90,.18); }
+  .line { margin-top: 18px; font-weight: 700; font-size: 25px; line-height: 1.12; max-width: 9.5em; text-shadow: 0 3px 0 rgba(40,30,90,.14); }
+  .pill { display: inline-block; margin-top: 22px; background: #fff; color: #7a63b8; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 999px; box-shadow: 0 5px 0 rgba(40,30,90,.18); }
+
+  /* Phones cut from the real app screenshot (2752 x 1536). Scale s = 260 / 583. */
+  .phone {
+    position: absolute; z-index: 2; overflow: hidden;
+    width: 260px; height: 553px; border-radius: 50px;
+    background-image: url(assets/mello-phones.jpg);
+    background-size: 1227px 685px;
+    filter: drop-shadow(0 30px 40px rgba(50,20,90,.35));
+  }
+  .phone.home    { left: 420px; top: 74px; background-position: -293px -67px; transform: rotate(-7deg); }
+  .phone.profile { left: 566px; top: 28px; background-position: -673px -67px; transform: rotate(5deg); z-index: 3; width: 262px; }
+
+  .bean { position: absolute; z-index: 4; width: 64px; filter: drop-shadow(0 8px 10px rgba(50,20,90,.28)); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="wordmark">mello.</div>
+    <div class="line">The little social network that feels like home.</div>
+    <div class="pill">Free · cosy · a little nostalgic</div>
+  </div>
+
+  <div class="phone home"></div>
+  <div class="phone profile"></div>
+
+  <img class="bean" src="assets/love-bean.svg"   style="left:372px; top:286px; width:70px; transform:rotate(-14deg)">
+  <img class="bean" src="assets/happy-bean.svg"  style="left:530px; top:6px;   width:50px; transform:rotate(22deg)">
+  <img class="bean" src="assets/golden-bean.svg" style="left:742px; top:300px; width:58px; transform:rotate(14deg)">
+  <img class="bean" src="assets/star-bean.svg"   style="left:300px; top:62px;  width:46px; transform:rotate(-10deg)">
+  <img class="bean" src="assets/coffee-bean.svg" style="left:330px; top:340px; width:40px; transform:rotate(26deg)">
+</body>
+</html>
