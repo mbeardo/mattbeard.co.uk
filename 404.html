@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Matt Beard</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3F2EE; --ink: #111111; --muted: #6B6A66; --line: #111111;
+    --sans: "Inter Tight", -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --pad: clamp(20px, 3vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .muted { color: var(--muted); }
+
+  .frame { border-inline: 1px solid var(--line); max-width: 1440px; margin: 0 auto; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+  .row { border-bottom: 1px solid var(--line); }
+
+  .top { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .top > * { padding: 14px var(--pad); border-right: 1px solid var(--line); }
+  .top > *:last-child { border-right: 0; text-align: right; }
+  .top a:hover { background: var(--ink); color: var(--bg); }
+
+  main { display: grid; grid-template-columns: 1fr 3fr; }
+  .label { padding: var(--pad); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .label h2 { font-size: 17px; font-weight: 500; }
+  .body { padding: calc(var(--pad) * 2) var(--pad) var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--pad) * 2); }
+  h1 { font-size: clamp(120px, 26vw, 380px); font-weight: 600; line-height: .8; letter-spacing: -.06em; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); align-items: end; padding-top: var(--pad); border-top: 1px solid var(--line); }
+  .split p { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -.015em; max-width: 24ch; }
+  .actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+
+  .btn { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; min-width: 240px; border: 1px solid var(--ink); padding: 14px 18px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; transition: background .15s, color .15s; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn.solid:hover { background: var(--bg); color: var(--ink); }
+
+  footer { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  footer > * { padding: 14px var(--pad); border-right: 1px solid var(--line); }
+  footer > *:last-child { border-right: 0; text-align: right; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr 1fr; }
+    .top > :nth-child(2) { border-right: 0; }
+    .top > :nth-child(n+3) { display: none; }
+    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    h1 { font-size: 40vw; }
+    .label { border-right: 0; border-bottom: 1px solid var(--line); }
+    .split { grid-template-columns: 1fr; }
+    .actions { align-items: stretch; }
+    footer { grid-template-columns: 1fr 1fr; }
+    footer > :nth-child(2) { border-right: 0; }
+    footer > :nth-child(n+3) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <nav class="top row mono">
+    <a href="/">Matt Beard</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#contact">Work with me</a>
+  </nav>
+
+  <main>
+    <div class="label"><span class="mono muted">404</span><h2>Not found</h2></div>
+    <div class="body">
+      <h1>404</h1>
+      <div class="split">
+        <p>Nothing lives here. The page may have moved, or the link was a little off.</p>
+        <div class="actions">
+          <a href="/" class="btn solid">Back home <span>→</span></a>
+          <a href="/#projects" class="btn">See side projects <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mono">
+    <span>© <script>document.write(new Date().getFullYear())</script> Matt Beard</span>
+    <a href="https://www.linkedin.com/in/mattbeardo/">LinkedIn ↗</a>
+    <a href="https://github.com/mbeardo">GitHub ↗</a>
+    <a href="/">Home ↑</a>
+  </footer>
+
+</div>
+</body>
+</html>
