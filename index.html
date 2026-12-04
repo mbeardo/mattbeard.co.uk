@@ -120,7 +120,7 @@
   /* Shots start black and white. Desktop: colour on hover. Touch: colour fades in as they scroll into view (script below sets --colour). */
   .shot img { filter: grayscale(calc(1 - var(--colour, 0))); }
   @media (hover: hover) and (pointer: fine) {
-    .shot img { transition: filter 2s ease; }
+    .shot img { transition: filter .5s ease; }
     .project:hover .shot img { --colour: 1; }
   }
   .project .meta { display: flex; justify-content: space-between; padding: 14px var(--pad); border-bottom: 1px solid var(--line); }
