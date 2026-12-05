@@ -21,6 +21,59 @@
 <meta property="og:image:alt" content="Matt Beard: developer and Director at Apexl Studios">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mattbeard.co.uk/#website",
+      "url": "https://mattbeard.co.uk/",
+      "name": "Matt Beard",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://mattbeard.co.uk/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://mattbeard.co.uk/#profile",
+      "url": "https://mattbeard.co.uk/",
+      "isPartOf": { "@id": "https://mattbeard.co.uk/#website" },
+      "mainEntity": { "@id": "https://mattbeard.co.uk/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mattbeard.co.uk/#person",
+      "name": "Matt Beard",
+      "url": "https://mattbeard.co.uk/",
+      "image": "https://mattbeard.co.uk/images/matt.jpg",
+      "jobTitle": "Director",
+      "description": "Developer building websites, apps and experiential tech. Director at Apexl Studios.",
+      "worksFor": { "@type": "Organization", "name": "Apexl Studios", "url": "https://apexlstudios.com" },
+      "address": { "@type": "PostalAddress", "addressRegion": "Gloucestershire", "addressCountry": "GB" },
+      "knowsAbout": ["Web development", "App development", "Experiential technology"],
+      "sameAs": [
+        "https://www.linkedin.com/in/mattbeardo/",
+        "https://github.com/mbeardo"
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "mello",
+      "url": "https://mello.social",
+      "applicationCategory": "SocialNetworkingApplication",
+      "creator": { "@id": "https://mattbeard.co.uk/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "devdctr",
+      "url": "https://devdctr.com",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS",
+      "creator": { "@id": "https://mattbeard.co.uk/#person" }
+    }
+  ]
+}
+</script>
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('lines-wait');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +201,15 @@
   td .co span { font-size: 14px; }
   tr:last-child td { border-bottom: 0; }
 
+  /* Clients */
+  .logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; }
+  .logos li { position: relative; aspect-ratio: 16 / 9; min-width: 0; border-right: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
+  .logos li:nth-child(5n) { border-right: 0; }
+  .logos li:nth-last-child(-n+5) { border-bottom: 0; }
+  .logos img { position: absolute; inset: 0; margin: auto; width: calc(58% * var(--s, 1)); height: calc(42% * var(--s, 1)); object-fit: contain; filter: brightness(0); opacity: .86; }
+  .logos img.keep { filter: grayscale(1) contrast(1.1); }
+  .logos img.raw { filter: none; }
+
   /* CTA */
   .cta { background: var(--ink); color: var(--bg); display: grid; grid-template-columns: 1fr 3fr; }
   .cta .label { padding: var(--pad); border-right: 1px solid #333; }
@@ -176,6 +238,11 @@
     .intro { grid-template-columns: 1fr 1fr; }
     .intro .lead { grid-column: span 2; border-right: 0; border-bottom: 1px solid var(--line); }
     .sec, .cta { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .logos li:nth-child(5n) { border-right: 1px solid var(--faint); }
+    .logos li:nth-child(2n) { border-right: 0; }
+    .logos li:nth-last-child(-n+5) { border-bottom: 1px solid var(--faint); }
+    .logos li:nth-last-child(-n+2) { border-bottom: 0; }
     .sec > .label, .cta .label { border-right: 0; border-bottom: 1px solid var(--line); }
     .cta .label { border-color: #333; }
     .list a, .list > div { grid-template-columns: 40px 1fr; gap: 6px 16px; }
@@ -279,8 +346,26 @@
     </div>
   </section>
 
+  <section class="sec row" id="clients">
+    <div class="label"><span class="mono muted">04</span><h2>Clients</h2><p class="mono muted" style="margin-top:24px">Brands I’ve built for</p></div>
+    <div class="body">
+      <ul class="logos">
+        <li><img src="images/clients/coca-cola.svg" alt="Coca-Cola" loading="lazy"></li>
+        <li><img src="images/clients/breitling.png" alt="Breitling" style="--s:1.15" loading="lazy"></li>
+        <li><img src="images/clients/revolut.svg" alt="Revolut" style="--s:0.9" loading="lazy"></li>
+        <li><img src="images/clients/rekorderlig.svg" alt="Rekorderlig" style="--s:1.05" loading="lazy"></li>
+        <li><img src="images/clients/mitchum.svg" alt="Mitchum" style="--s:0.95" loading="lazy"></li>
+        <li><img src="images/clients/heineken.svg" alt="Heineken" style="--s:0.95" loading="lazy"></li>
+        <li><img src="images/clients/tesco.svg" alt="Tesco" style="--s:0.95" loading="lazy"></li>
+        <li><img src="images/clients/lee-kum-kee.svg" alt="Lee Kum Kee" class="raw" style="--s:1.25" loading="lazy"></li>
+        <li><img src="images/clients/sure.png" alt="Sure" class="raw" style="--s:1.3" loading="lazy"></li>
+        <li><img src="images/clients/strongbow.png" alt="Strongbow" class="keep" style="--s:1.55" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="cta row" id="contact">
-    <div class="label"><span class="mono" style="color:#8A8984">04</span><h2 style="font-size:15px;font-weight:600;margin-top:6px">Work with me</h2></div>
+    <div class="label"><span class="mono" style="color:#8A8984">05</span><h2 style="font-size:15px;font-weight:600;margin-top:6px">Work with me</h2></div>
     <div class="body">
       <h2>Got a dev or experiential project?</h2>
       <div class="split">
